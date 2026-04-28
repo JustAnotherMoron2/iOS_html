@@ -1,0 +1,228 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>#EmojiBibleProject</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=0.97, maximum-scale=0.97, user-scalable=no" />
+		<meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="" />
+    <link rel="icon" href="favicon.ico" content="" />
+    <script>
+      // If `prefers-color-scheme` is not supported, fall back to light mode.
+      // In this case, css_light.css will be downloaded with `highest` priority.
+      if (window.matchMedia('(prefers-color-scheme)').media === 'not all') {
+        document.documentElement.style.display = 'none';
+        document.head.insertAdjacentHTML(
+          'beforeend',
+          '<link rel="stylesheet" href="css_light.css" onload="document.documentElement.style.display = ``">',
+        );
+      }
+    </script>
+    <link
+      rel="stylesheet"
+      href="css_dark.css"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="stylesheet"
+      href="css_light.css"
+      media="(prefers-color-scheme: light)"
+    />
+    <link rel="stylesheet" href="css_style.css" />
+    <link rel="stylesheet" href="css_slider.css" />
+    <script type="module" src="js_dark-mode-toggle-playground.mjs"></script>
+    <script type="module" src="js_dark-mode-toggle.mjs"></script>
+
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<h2>Emojis<br> &amp; <br>the Gospel of John</h2>
+								</header>
+<ul class="paginations" style="margin-bottom:0">
+    <li><a href="goj000.html" class="buttontn">&nbsp;&#10094; Prev&nbsp;&nbsp;</a></li>
+    <li><a href="" class="buttontn disabled">&nbsp;</a></li>
+    <li><a href="43_goj22.html" class="buttontn disabled">&nbsp;&nbsp;Next &#10095;&nbsp;</a></li>
+</ul>
+							<!-- Content -->
+								<section>
+									<header class="main">
+										<h3 id="content">Special Thanks</h3>
+									</header>
+
+										&nbsp;&nbsp;&nbsp;&nbsp;To Deanna and our kids, Chandler, Jacob, Nathan, and Rebecca.<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;To Kaitlyn and Johnny Yurkschatt, Bobby and Peggy Richards, Hernan and Tonya Restrepo, Keith and Lynette Collett, Rick and Mary Kay Stanley, Don Rine, John and Kimberly Schlegel, Lisa, Dallas, John and Janelle Rasnick, Ben and Lorie Adams, Jim and Lisa Saxer, Ernie, Patty, Akron City Church, Gary and Melody Alto, Ryan and Nicole Burke, Ryan and Allison McGraw, Joanie and Steve Gulbronson, CFC Largo, Nancy and Tony Antulis, Rob and Nelly Antulis, Jack and Charlene Chandler, David and Michelle Antulis, Paul and Teresa Stephens, Joe and Doreen Orlando, Roger, Tina, and Tommy Masters, Ty, Dante, Stefan, HighPoint Christian Church, Orchard Hill Church, Greg Nettle, Jason Lantz, the board of the #EmojiBibleProject: Zac, Ryan, and Jon, Connect Church, Chuck Baily, and all those that have supported me along the path of ministry over the years. May you always be doers of the Word. Hearing only makes us complacent and lazy. Be the Word and do the Word!<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<button class="abcd" id="showAlertgoj221"><img src="emojis_thinking.png" alt="thinking" height="24px" width="24px"></button><button class="abcd" id="showAlertgoj222"><img src="emojis_laughcry.png" alt="laughing till I cry" height="24px" width="24px"></button>To George and Judi who believed in this project and were so kind in their effort and support! To Jeremy for stepping in and handling all kinds of things at just the right time.
+&nbsp;&nbsp;&nbsp;&nbsp;To Rita Krajick, Khrystal, and Deanna for editing...ok, fixing all the grammatical issues.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;To the folks at Tyndale Publishers House, Jessie, David, George, and the New Living Translation board, thank you for your support as we use such a recognizable and easy to read translation. It is up to us to study and share and teach God’s word with others, but also to live it before them.  I pray this book helps do just that. <button class="abcd" id="showAlertgoj223"><img src="emojis_thumb.png" alt="thumps up" height="24px" width="24px"></button><br>
+&nbsp;&nbsp;&nbsp;&nbsp;Learn It. Live It. Love others with It. What is “It”? The good news that God loves each of us so much that He sent His son Jesus so that we may live this life to the fullest, both now and eternally. <button class="abcd" id="showAlertgoj224"><img src="emojis_relieved.png" alt="relieved" height="24px" width="24px"></button>
+<br><br>
+
+								</section>
+											<!-- Break -->
+							<section>
+								<div class=".row.aln-center">
+									<a href="43_goj01.html" class="button fit tsmall">Restart John</a>
+								</div>
+                                <br><br>
+                            </section>
+						</div>
+					</div>
+			</div>
+
+		<!-- Scripts -->
+			<script src="js_jquery.min.js"></script>
+			<script src="js_browser.min.js"></script>
+			<script src="js_breakpoints.min.js"></script>
+			<script src="js_util.js"></script>
+			<script src="js_main.js"></script>
+			<script src="js_navbar.js"></script>
+			<script>
+function createDialog({ title, message, icon, buttons }) {
+    const html = `
+        <dialog class="dialog">
+            <div class="dialog_header">
+                ${icon ? `<span class="dialog_icon icon-${icon}"></span>` : ''}
+                <div class="dialog_title">${title}</div>
+                <button class="dialog_close">&times;</button>
+            </div>
+            <div class="dialog_content">${message}</div>
+            <div class="dialog_footer">
+                ${buttons.map(button => `
+                    <button class="dialog_button ${button.class}" data-action="${button.action}">${button.text}</button>
+                `).join('')}
+            </div>
+        </dialog>
+    `;
+
+    const template = document.createElement('template');
+    template.innerHTML = html;
+
+    const dialog = template.content.querySelector('.dialog');
+    const btnClose = template.content.querySelector('.dialog_close');
+    const buttonElements = template.content.querySelectorAll('.dialog_button');
+
+    btnClose.addEventListener('click', () => closeDialog(dialog));
+    buttonElements.forEach(button => {
+        button.addEventListener('click', () => {
+            const action = button.getAttribute('data-action');
+            if (action) {
+                const callback = buttons.find(btn => btn.action === action).callback;
+                if (callback) callback();
+            }
+            closeDialog(dialog);
+        });
+    });
+
+    document.body.appendChild(template.content);
+    dialog.showModal();
+}
+
+function closeDialog(dialog) {
+    dialog.classList.add('close');
+    dialog.addEventListener('animationend', () => {
+        document.body.removeChild(dialog);
+    });
+}
+
+// Alert function
+function alert({ title = '', message = '', icon = 'none', okButtonText = 'Ok', onOkButtonClick = function() {} }) {
+    createDialog({
+        title,
+        message,
+        icon,
+        buttons: [{ text: okButtonText, action: 'ok', callback: onOkButtonClick }]
+    });
+}
+
+// Confirm function
+function confirm({ title = '', message = '', icon = 'none', okButtonText = 'Ok', cancelButtonText = 'Cancel', onOkButtonClick = function() {}, onCancelButtonClick = function() {} }) {
+    createDialog({
+        title,
+        message,
+        icon,
+        buttons: [
+            { text: cancelButtonText, action: 'cancel', callback: onCancelButtonClick },
+            { text: okButtonText, action: 'ok', callback: onOkButtonClick }
+        ]
+    });
+}
+
+// Prompt function
+function prompt({ title = '', message = '', icon = 'none', defaultText = '', okButtonText = 'Ok', cancelButtonText = 'Cancel', onOkButtonClick = function() {}, onCancelButtonClick = function() {} }) {
+    const inputHtml = `<input class="dialog_input" type="text" value="${defaultText}" />`;
+    createDialog({
+        title,
+        message: message + inputHtml,
+        icon,
+        buttons: [
+            { text: cancelButtonText, action: 'cancel', callback: onCancelButtonClick },
+            { text: okButtonText, action: 'ok', callback: () => onOkButtonClick(document.querySelector('.dialog_input').value) }
+        ]
+    });
+}
+
+// Event listeners for buttons
+const showAlert = document.querySelector('#showAlert');
+const showConfirm = document.querySelector('#showConfirm');
+const showPrompt = document.querySelector('#showPrompt');
+
+showAlertgoj221.addEventListener('click', () => {
+    alert({
+        title: '<img src="emojis_thinking.png" alt="thinking">',
+        message: 'Hmm, George, What could that mean?',
+        icon: 'check',
+        okButtonText: 'Great',
+        onOkButtonClick: function() {
+            console.log('Ok Button Clicked!');
+        }
+    });
+});
+
+showAlertgoj222.addEventListener('click', () => {
+    alert({
+        title: '<img src="emojis_laughcry.png" alt="laughing to I cry">',
+        message: 'George, HA GEORGE!<br><br>*Note from the app designer: I do not know why George deserves a crying-laughing emoji.',
+        icon: 'check',
+        okButtonText: 'Great',
+        onOkButtonClick: function() {
+            console.log('Ok Button Clicked!');
+        }
+    });
+});
+
+showAlertgoj223.addEventListener('click', () => {
+    alert({
+        title: '<img src="emojis_thumb.png" alt="thumps up">',
+        message: 'James 1:22 But don’t just listen to God’s word. You must do what it says. Otherwise, you are only fooling yourselves.',
+        icon: 'check',
+        okButtonText: 'Great',
+        onOkButtonClick: function() {
+            console.log('Ok Button Clicked!');
+        }
+    });
+});
+
+showAlertgoj224.addEventListener('click', () => {
+    alert({
+        title: '<img src="emojis_relieved.png" alt="relieved">',
+        message: '&nbsp;&nbsp;John 3:16 For this is how God loved the world: He gave his one and only Son, so that everyone who believes in him will not perish but have eternal life.<br>&nbsp;&nbsp;John 10:10 The thief’s purpose is to steal and kill and destroy. My purpose is to give them a rich and satisfying life.',
+        icon: 'check',
+        okButtonText: 'Great',
+        onOkButtonClick: function() {
+            console.log('Ok Button Clicked!');
+        }
+    });
+});
+	</script>
+
+	</body>
+</html>

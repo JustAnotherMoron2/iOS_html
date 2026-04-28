@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gospel of John Quiz</title>
+    <style>
+@import url(css_comfortaa.css);
+@import url(css_openSans.css);
+        body {
+            font-family: "Comfortaa", sans-serif;
+            color: inherit;
+            position: fixed;
+            margin: 110px auto 0 auto;
+            padding: 0;
+            display: block;
+            justify-content: center;
+            align-items: center;
+            max-width: 100%;
+            height: 100vh;
+            background: #23222a;
+        }
+h1, h2, h3, h4, h5, h6 {
+  color: #f9f9f9;
+  font-family: "Comfortaa", sans-serif;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 0.5em 0; }
+  h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 0; }
+
+h1 {
+  font-size: 1.5em;
+  margin: 0 0 0.5em 0;
+  line-height: 0;
+  color: #f9f9f9; }
+        h2 {
+  font-size: 1.25em;
+  margin: 0 0 0.5em 0;
+  line-height: 1.25em; }
+
+h3 {
+  font-size: 1.25em;
+  text-decoration-line: underline; }
+
+h4 {
+  font-size: 1em; }
+
+h5 {
+  font-size: 0.9em; }
+
+h6 {
+  font-size: 1.5em;
+  margin: 0 0 0.5em 0;
+  line-height: 0;
+  color: #f9f9f9;
+        }
+
+/* style.css */
+
+.quiz-container {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  min-width: 300px;
+  max-width: 480px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+#question-container {
+  margin-bottom: 20px;
+}
+
+#question {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+#answer-buttons {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#answer-buttons li {
+  margin-bottom: 10px;
+}
+
+.answer-btn {
+  background-color: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 10px 15px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.answer-btn:hover {
+  background-color: #ddd;
+}
+
+.answer-btn.correct {
+  background-color: #aaffaa; /* Light green */
+}
+
+.answer-btn.incorrect {
+  background-color: #ffaaaa; /* Light red */
+}
+
+#next-btn {
+  background-color: #0063B1;
+  color: white;
+  border: none;
+  border-radius: 4px;
+    margin: auto;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#next-btn:hover {
+  background-color: #0063B1;
+}
+
+#reset-btn {
+  background-color: #0063B1;
+  color: white;
+  border: none;
+  border-radius: 4px;
+    margin: auto;
+    padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#reset-btn:hover {
+  background-color: #0063B1;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #333;
+}
+
+.navbar {
+    background-color: #0063B1;
+    color: #f9f9f9;
+    padding: 7px 0;
+    margin: 0 0 20px 0;
+    width: 100%;
+    position: fixed; /* or fixed, depending on your preference */
+    position: -webkit-fixed;
+    top: 0;
+    z-index: 999; /* Ensure it stays on top */
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    padding: 0 10px 0 10px;
+    max-width: 1900px; /* Optional: Limit width on larger screens */
+    margin: 0 auto;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    text-align: center;
+    text-decoration: none;
+    color: #103559;
+    font-weight: bold;
+    text-decoration-line: none;
+    max-width: 285px;
+    padding: 0 36px 0 0;
+    margin: 0 auto; /* Add this line */
+}
+
+/* Navbar Menu */
+.navbar-menu {
+    display: none; /* Hide the menu by default on mobile */
+        position: absolute;
+        z-index: 9999;
+        top: 100%; /* Position below the navbar */
+        left: 0;
+        width: 100%;
+        cursor: pointer;
+        background-color: #0063B1;
+        text-align: left;
+        text-decoration-line: none;
+        padding: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+
+    .navbar-nav {
+        flex-direction: column;
+    }
+
+    .nav-item {
+        margin: 10px 0;
+    }
+
+    .navbar-toggler {
+        display: block; /* Show the toggler on mobile */
+        box-shadow: none;
+        cursor: pointer;
+    }
+      navbar-toggler:hover,
+    .navbar-toggler:hover {
+      background-color: transparent;
+      box-shadow: none;
+      color: #f9f9f9 !important; }
+
+    /* Show the menu when the toggler is active */
+    .navbar-menu.active {
+        display: block;
+    }
+
+.navbar-nav {
+    list-style: none;
+    padding: 0 0 0 0;
+    margin: 0;
+    display: flex;
+    text-decoration-line: none;
+}
+
+.nav-item {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0 0 0 20px;
+    text-decoration-line: none;
+}
+
+.nav-link {
+    font-family: "comfortaa", sans-serif;
+    font-size: 0.9em;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    transition: color 0.5s ease;
+    text-decoration-line: none;
+}
+
+.nav-link:hover {
+    color: #000;
+}
+
+/* Navbar Toggler (Hamburger Menu) */
+.navbar-toggler {
+    background-color: transparent;
+    border: none;
+    color: #f9f9f9;
+    cursor: pointer;
+    display: block; /* Initially hide the toggler on larger screens */
+    padding: 5px;
+}
+
+.navbar-toggler-icon {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #f9f9f9;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+    content: '';
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #f9f9f9;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler-icon::before {
+    top: -8px;
+}
+
+.navbar-toggler-icon::after {
+    top: 5px;
+}
+
+/* Active State for Toggler (Optional - for animation) */
+.navbar-toggler.active .navbar-toggler-icon {
+    background-color: transparent;
+}
+
+.navbar-toggler.active .navbar-toggler-icon::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.navbar-toggler.active .navbar-toggler-icon::after {
+    transform: rotate(-45deg);
+    top: 0;
+}
+
+
+/* Media Query for Mobile Devices */
+@media (max-width: 768px) {
+    .navbar-menu {
+        display: none; /* Hide the menu by default on mobile */
+        position: absolute;
+        top: 100%; /* Position below the navbar */
+        left: 0;
+        width: 100%;
+        background-color: #0063B1;
+        text-align: left;
+        padding: 10px 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+    }
+
+    .nav-item {
+        margin-top: 0;
+        margin-bottom: 0;
+        padding: 0 0 0 20px;
+        text-align: middle;
+    }
+
+    .navbar-toggler {
+        display: block; /* Show the toggler on mobile */
+    }
+
+    /* Show the menu when the toggler is active */
+    .navbar-menu.active {
+        display: block;
+    }
+
+#button,
+.button {
+  background-color: transparent;
+  color: #f9f9f9;
+  border: none;
+  border-radius: 4px;
+    margin: 9px 0 9px 0;
+  font-size: 1em;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Comfortaa", sans-serif;
+  font-size: 0.8em;
+  font-weight: 700;
+  height: 1.75em;
+  letter-spacing: 0.075em;
+  line-height: 2em;
+  padding: 0 1em 0 1em;
+    box-shadow: inset 0 0 0 2px #666;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap; }
+#button.fit,
+ .button.fit {
+   width: 83%;
+    margin: 1em auto; }
+
+/* Row */
+.row {
+  display: flex;
+    max-width:320px;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  align-items: stretch; }
+    .row > * {
+        box-sizing: border-box; }
+    .row.aln-center {
+        justify-content: center; }
+    </style>
+</head>
+
+<body>
+    <div style="width:100%;align-items:center;margin:0 auto 0 auto;">
+    <div style="min-width:300px;max-width:480px;align-items:center;margin:0 20px 0 20px;">
+    <div class="quiz-container" style="align-items:center;margin:auto">
+    <h1>Quiz Time!</h1>
+
+    <div id="question-container">
+        <p id="question"></p>
+        <ul id="answer-buttons">
+            <li><button class="answer-btn" data-correct="false"></button></li>
+            <li><button class="answer-btn" data-correct="false"></button></li>
+            <li><button class="answer-btn" data-correct="false"></button></li>
+            <li><button class="answer-btn" data-correct="false"></button></li>
+        </ul>
+    </div>
+
+    <button id="next-btn">Next Question</button>
+    <button id="reset-btn" style="display: none;">Reset Quiz</button>
+    <div id="result"></div>
+</div>
+        <div class=".row.aln-center">
+            <a href="index.html" class="button fit tsmall">Main Page</a>
+            <a href="sg_goj000.html" class="button fit tsmall">Study Guide</a>
+            <a href="goj000.html" class="button fit zsmall">Gospel of John</a>
+        </div>
+    </div>
+    </div>
+
+    <script>
+const questions = [
+    {
+        question: "Accoding to John 3:17, 'Jesus did not come into the world to condemn it, but that it should be...'",
+        answers: [
+            { text: "Ashamed", correct: false },
+            { text: "Spared", correct: false },
+            { text: "Saved", correct: true },
+            { text: "Loved", correct: false }
+        ]
+    },
+    {
+        question: "According to John 10:7-9, to be saved we must enter heaven through Jesus because He is...",
+        answers: [
+            { text: "the man", correct: false },
+            { text: "the path", correct: false },
+            { text: "the voice", correct: false },
+            { text: "the gate", correct: true }
+        ]
+    },
+    {
+        question: "'In the beginning the Word already existed. The Word was with God, and the Word...'",
+        answers: [
+            { text: "was light.", correct: false },
+            { text: "loved God.", correct: false },
+            { text: "was God.", correct: true },
+            { text: "helped God", correct: false }
+        ]
+    },
+    {
+        question: "When Jesus cleared the temple of money-changers and con-men Jesus said 'Destroy this temple, and in three days I will...'",
+        answers: [
+            { text: "laugh about it.", correct: false },
+            { text: "walk away.", correct: false },
+            { text: "raise it up.", correct: true },
+            { text: "hold it together.", correct: false }
+        ]
+    },
+    {
+        question: "John 4:24 'God is Spirit, so those who worship him must worship in spirit...'",
+        answers: [
+            { text: "and really mean it.", correct: false },
+            { text: "and in truth.", correct: true },
+            { text: "and in a church.", correct: false },
+            { text: "and do good works.", correct: false }
+        ]
+    },
+    {
+        question: "According to Old Testament law, it takes two witnesses for something to be true. Jesus said God the Father bares witness of him and the scriptures bare witness.",
+        answers: [
+            { text: "True", correct: true },
+            { text: "False", correct: false }
+        ]
+    },
+    {
+        question: "Jesus fed 5,000 men and their families with:",
+        answers: [
+            { text: "A slice of bread and a fish.", correct: false },
+            { text: "153 fishes", correct: false },
+            { text: "Five barley loaves and two fish", correct: true },
+            { text: "bread and wine", correct: false }
+        ]
+    },
+    {
+        question: "Jesus said to His disciples in John 7:7 'The world can’t hate you, but it does hate me because...'",
+        answers: [
+            { text: "I am the Messiah.", correct: false },
+            { text: "I speak to sinners.", correct: false },
+            { text: "I overturned temple tables.", correct: false },
+            { text: "I accuse it of doing evil.", correct: true }
+        ]
+    },
+    {
+        question: "Jesus was born in Jerusalem.",
+        answers: [
+            { text: "True", correct: false },
+            { text: "False", correct: true }
+        ]
+    },
+    {
+        question: "In John chapter 8, after the crowd left what did Jesus say to the Adulterous Woman?",
+        answers: [
+            { text: "Go and live your life.", correct: false },
+            { text: "You are perfect just as you are.", correct: false },
+            { text: "Go and sin no more.", correct: true },
+            { text: "You're welcome.", correct: false }
+        ]
+    },
+    {
+        question: "When Jesus came to see Lazarus, in John 11, Lazarus had been dead for how many days?",
+        answers: [
+            { text: "Three days", correct: false },
+            { text: "Four days", correct: true },
+            { text: "Seven days", correct: false },
+            { text: "One week", correct: false }
+        ]
+    },
+    {
+        question: "Jesus said that He laid His life down, and no one could take his life if He did not allow it.",
+        answers: [
+            { text: "True", correct: true },
+            { text: "False", correct: false }
+        ]
+    },
+    {
+        question: "When Jesus washed His disciples' feet, Peter asked Him to wash his hands and head, also.",
+        answers: [
+            { text: "True", correct: true },
+            { text: "False", correct: false }
+        ]
+    },
+    {
+        question: "When Mary Magdalene told the discples that the tomb was empty, who went to the tomb to check?",
+        answers: [
+            { text: "James and Andrew", correct: false },
+            { text: "Philip and Nathanael", correct: false },
+            { text: "Matthew and Thomas", correct: false },
+            { text: "Peter and John", correct: true }
+        ]
+    },
+    {
+        question: "John says that if all of the things that Jesus did were written down it would fill all of the books in the world.",
+        answers: [
+            { text: "True", correct: true },
+            { text: "False", correct: false }
+        ]
+    }
+];
+
+const questionElement = document.getElementById("question");
+const answerButtonsElement = document.getElementById("answer-buttons");
+const nextButton = document.getElementById("next-btn");
+const resetButton = document.getElementById("reset-btn");
+const resultElement = document.getElementById("result");
+
+let currentQuestionIndex = 0;
+let score = 0;
+let askedQuestions = []; // Keep track of questions already asked
+
+function startQuiz() {
+    currentQuestionIndex = 0;
+    score = 0;
+    askedQuestions = [];
+    nextButton.textContent = "Next Question";
+    resultElement.textContent = "";
+    resetButton.style.display = "none";
+    showQuestion();
+}
+
+function getRandomQuestionIndex() {
+    let randomIndex;
+    do {
+        randomIndex = Math.floor(Math.random() * questions.length);
+    } while (askedQuestions.includes(randomIndex)); // Ensure question hasn't been asked
+
+    return randomIndex;
+}
+
+function showQuestion() {
+    resetState();
+
+    if (askedQuestions.length >= 10 || askedQuestions.length >= questions.length) {
+        // Quiz is over
+        endQuiz();
+        return;
+    }
+
+    currentQuestionIndex = getRandomQuestionIndex();
+    askedQuestions.push(currentQuestionIndex);
+
+    let currentQuestion = questions[currentQuestionIndex];
+    questionElement.textContent = currentQuestion.question;
+
+    currentQuestion.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.textContent = answer.text;
+        button.classList.add("answer-btn");
+        button.dataset.correct = answer.correct; // Store correct answer status
+        button.addEventListener("click", selectAnswer);
+        answerButtonsElement.appendChild(button);
+    });
+}
+
+function resetState() {
+    while (answerButtonsElement.firstChild) {
+        answerButtonsElement.removeChild(answerButtonsElement.firstChild);
+    }
+}
+
+function selectAnswer(e) {
+    const selectedButton = e.target;
+    const isCorrect = selectedButton.dataset.correct === "true";
+
+    if (isCorrect) {
+        score++;
+        selectedButton.classList.add("correct");
+    } else {
+        selectedButton.classList.add("incorrect");
+    }
+
+    // Disable all buttons after an answer is selected
+    Array.from(answerButtonsElement.children).forEach(button => {
+        button.disabled = true;
+        if (button.dataset.correct === "true") {
+            button.classList.add("correct"); // Show the correct answer
+        }
+    });
+
+    nextButton.style.display = "block";
+}
+
+function endQuiz() {
+    resetState();
+    questionElement.textContent = "You've completed the quiz!";
+    resultElement.textContent = `Your score: ${score} out of ${askedQuestions.length}`;
+    nextButton.textContent = "Restart Quiz";
+    resetButton.style.display = "block"; // Show reset button
+    nextButton.style.display = "block";
+}
+
+nextButton.addEventListener("click", () => {
+    if (nextButton.textContent === "Restart Quiz") {
+        startQuiz();
+    } else {
+        showQuestion();
+    }
+    nextButton.style.display = "none";
+});
+
+resetButton.addEventListener("click", () => {
+    startQuiz();
+});
+
+startQuiz();
+</script>
+    <script src="js_navbar.js"></script>
+</body>
+</html>.

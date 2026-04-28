@@ -1,0 +1,93 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>#EmojiBibleProject</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=0.97, maximum-scale=0.97, user-scalable=no" />
+		<meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="" />
+    <link rel="icon" href="favicon.ico" content="" />
+
+
+    <!-- PWA Service Worker -->
+     <script>
+       if ('serviceWorker' in navigator) {
+         window.addEventListener('load', () => {
+           navigator.serviceWorker.register('sw.js').then(registration => {
+             console.log('ServiceWorker registration successful with scope: ', registration.scope);
+           }, err => {
+             console.log('ServiceWorker registration failed: ', err);
+           });
+         });
+       }
+     </script>
+    <script>
+      // If `prefers-color-scheme` is not supported, fall back to light mode.
+      // In this case, css_light.css will be downloaded with `highest` priority.
+      if (window.matchMedia('(prefers-color-scheme)').media === 'not all') {
+        document.documentElement.style.display = 'none';
+        document.head.insertAdjacentHTML(
+          'beforeend',
+          '<link rel="stylesheet" href="css_light.css" onload="document.documentElement.style.display = ``">',
+        );
+      }
+    </script>
+    <link
+      rel="stylesheet"
+      href="css_dark.css"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="stylesheet"
+      href="css_light.css"
+      media="(prefers-color-scheme: light)"
+    />
+    <link rel="stylesheet" href="css_style.css" />
+    <link rel="stylesheet" href="css_slider.css" />
+    <script type="module" src="js_dark-mode-toggle-playground.mjs"></script>
+    <script type="module" src="js_dark-mode-toggle.mjs"></script>
+    <style>body { visibility: hidden; }</style>
+
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+<button id="install-pwa-button" class="button primary" style="display: none;">Install App</button>
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+<h4><img src="images_128cry.png" alt="crying" width="74" height="74"><img src="images_128shocked.png" alt="shocked" width="74" height="74"><img src="images_128thinking.png" alt="thinking" width="74" height="74"></h4>
+									<header class="main">
+										<h2 style="margin-bottom:0"><u>What would you like to do?</u></h2>
+									</header>
+										<div style="text-align-last: center;margin-bottom:0">
+											Tap the book,<br>
+											or Study Guide.
+										</div>
+								<section>
+									<div class="box alt">
+										<div class="row gtr-50 gtr-uniform aln-center">
+											<div class="col-5"><span class="image fit"><a href="goj000.html" class="image"><img src="images_goj_02.jpg" alt="EMOJIs & the Gospel of John" /></a></span></div>
+										</div>
+									</div>
+									<!-- Break -->
+									<h5 style="margin: 1em auto 0.5em auto"><a href="sg_goj000.html" class="buttonb" >Study Guide</a><br></h5>
+									<div style="margin:0;text-align: center;display:none"><img src="emojis_worried.png" alt="worried" width="1px" height="1px"><img src="emojis_thumb.png" alt="thumps up" width="1px" height="1px"><img src="emojis_thinking.png" alt="thinking" width="1px" height="1px"><img src="emojis_shocked.png" alt="shocked" width="1px" height="1px"><img src="emojis_sad.png" alt="sad" width="1px" height="1px"><img src="emojis_hashtag.png" alt="hashtag" width="1px" height="1px"><img src="emojis_multiplication.png" alt="X" width="1px" height="1px"><img src="emojis_cross.png" alt="cross" width="1px" height="1px"><img src="emojis_relieved.png" alt="relieved" width="1px" height="1px"><img src="emojis_laughcry.png" alt="laughing to I cry" width="1px" height="1px"><img src="emojis_crying.png" alt="sad" width="1px" height="1px"><img src="emojis_anger.png" alt="anger" width="1px" height="1px"><img src="emojis_angel.png" alt="angel" width="1px" height="1px"></div>
+									<div style="margin:0;text-align: center;display:none"><img src="emojis_bw_angel.png" alt="angel" width="1px" height="1px"><img src="emojis_bw_anger.png" alt="anger" width="1px" height="1px"><img src="emojis_bw_crying.png" alt="sad" width="1px" height="1px"><img src="emojis_bw_hashtag.png" alt="hashtag" width="1px" height="1px"><img src="emojis_bw_laughcry.png" alt="laugh till I cry" width="1px" height="1px"><img src="emojis_bw_relieved.png" alt="relieved" width="1px" height="1px"><img src="emojis_bw_sad.png" alt="sad" width="1px" height="1px"><img src="emojis_bw_shocked.png" alt="shocked" width="1px" height="1px"><img src="emojis_bw_thinking.png" alt="thinking" width="1px" height="1px"><img src="emojis_bw_thumb.png" alt="thumbs up" width="1px" height="1px"><img src="emojis_bw_worried.png" alt="worried" width="1px" height="1px"></div>
+								</section>
+						</div>
+					</div>
+			</div>
+
+
+		<!-- Scripts -->
+			<script src="js_jquery.min.js"></script>
+			<script src="js_browser.min.js"></script>
+			<script src="js_breakpoints.min.js"></script>
+			<script src="js_util.js"></script>
+			<script src="js_main.js"></script>
+			<script src="js_navbar.js"></script>
+
+	</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tic-Tac-Toe Game</title>
+    <style>
+@import url(css_comfortaa.css);
+@import url(css_openSans.css);
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            line-height: 1.5em;
+            margin-top: 0;
+            height: 480px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: left;
+            background: #222;
+        }
+h1, h2, h3, h4, h5, h6 {
+  color: #f9f9f9;
+  font-family: "comfortaa", sans-serif;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0.5em auto 0 auto;
+        text-align-last: center; }
+  h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+    color: inherit;
+    font-family: "comfortaa", sans-serif;
+    text-decoration: none;
+    border-bottom: 0; }
+
+h1 {
+  font-family: "comfortaa", sans-serif;
+  font-size: 1.5em;
+  margin: 0.5em auto 0 auto;
+  line-height: 1.5em;
+  color: #f9f9f9; }
+h2 {
+  font-family: "comfortaa", sans-serif;
+  font-size: 1.25em;
+  margin: 0 0 0.5em 0;
+  line-height: 1.25em; }
+
+h3 {
+  font-family: "comfortaa", sans-serif;
+  font-size: 1.25em;
+  text-decoration-line: underline; }
+
+h4 {
+  font-family: "comfortaa", sans-serif;
+  font-size: 1em; }
+
+h5 {
+  font-family: "comfortaa", sans-serif;
+  font-size: 0.9em; }
+
+h6 {
+  font-family: "comfortaa", sans-serif;
+  font-size: 1.5em;
+  margin: 0 0 0.5em 0;
+  line-height: 0;
+  color: #f9f9f9; }
+
+        .turns {
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration-line: none;
+            font-family: "comfortaa", sans-serif;
+            margin: 0.5em auto 0.5em auto;
+            justify-content: center;
+            align-content: center;
+            align-items: center;
+            align-self: center;
+            text-align-last: center;
+        }
+        .turns.x {
+            color: #c3c49d;
+            border-bottom: none;
+        }
+        .turns.o {
+            color: #00b15a;
+            border-bottom: none;
+        }
+        .board {
+            width: 350px;
+            height: 350px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 8px;
+            cursor: pointer;
+        }
+        .cell {
+            font-size: 60px;
+            font-family: cursive;
+            border-radius: 15px;
+            background-color: rgba(255, 255, 255, 0.25);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .cell:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+            border-left: 2px solid rgba(255, 255, 255, 0.8);
+            border-right: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 15px 15px 40px -6px rgba(0, 0, 0, 0.2);
+        }
+        .cell.x {
+            color: #c3c49d;
+            cursor: not-allowed;
+        }
+        .cell.o {
+            color: #00b15a;
+            cursor: not-allowed;
+        }
+        .board.x .cell:not(.x):not(.o),
+        .board.o .cell:not(.x):not(.o) {
+            text-indent: -9999px;
+            overflow: hidden;
+        }
+        .board.x .cell:not(.x):not(.o):hover,
+        .board.o .cell:not(.x):not(.o):hover {
+            text-indent: 0px;
+            color: rgba(129, 129, 129, 0.3);
+        }
+        .finish {
+            margin:0 auto; max-width:350px;min-width:360px;min-height:500px;"
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            display: none;
+        }
+        .message {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-size: 30px;
+            width: 300px;
+            height: 200px;
+            border-radius: 30px;
+            background-color: #f2f2f2;
+            box-shadow: 20px rgba(0, 0, 0, 0.9);
+            outline-style: 3px inset rgba(0, 0, 0, 0.9);
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(82, 80, 80, 0.473);
+        }
+        .message .text{
+            color: #0063B1;
+            font-family: cursive;
+        }
+        .message button {
+            color: #f1f1f1;
+            margin-top: 30px;
+            padding: 10px 12px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .finish button {
+            background: -webkit-linear-gradient(100deg, #0063B1 10%, #f1f1f1 150%);
+            box-shadow: 1px 1px 5px 2px rgba(128, 128, 128, 0.596);
+            border: none;
+        }
+        .finish button:active {
+            transform: scale(0.8);
+        }
+
+/* Navbar Styles */
+.navbar {
+    background-color: #0063B1;
+    color: #f9f9f9;
+    padding: 9px 15px 9px 15px;
+    min-height: 100px;
+    width: 100%;
+    top: 0;
+    z-index: 999; /* Ensure it stays on top *//* Webkit-specific fix for rendering */
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    padding: 0 10px 0 10px;
+    max-width: 100%; /* Optional: Limit width on larger screens */
+    margin: 0 auto;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    text-align: center;
+    text-decoration: none;
+    color: #103559;
+    font-weight: bold;
+    text-decoration-line: none;
+    max-width: 285px;
+    padding: 0 36px 0 0;
+    margin: 0 auto; /* Add this line */
+}
+
+/* Navbar Menu */
+.navbar-menu {
+    display: none; /* Hide the menu by default on mobile */
+        position: absolute;
+        z-index: 9999;
+        top: 100%; /* Position below the navbar */
+        left: 0;
+        width: 100%;
+        cursor: pointer;
+        background-color: #0063B1;
+        text-align: left;
+        text-decoration-line: none;
+        padding: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+
+    .navbar-nav {
+        flex-direction: column;
+    }
+
+    .nav-item {
+        margin: 5px 0;
+    }
+
+    .navbar-toggler {
+        display: block; /* Show the toggler on mobile */
+        box-shadow: none;
+        cursor: pointer;
+    }
+      navbar-toggler:hover,
+    .navbar-toggler:hover {
+      background-color: transparent;
+      box-shadow: none;
+      color: #f9f9f9 !important; }
+
+    /* Show the menu when the toggler is active */
+    .navbar-menu.active {
+        display: block;
+    }
+
+.navbar-nav {
+    list-style: none;
+    padding: 0 0 0 0;
+    margin: 0;
+    display: flex;
+    text-decoration-line: none;
+}
+
+.nav-item {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0 0 0 20px;
+    text-decoration-line: underline;
+}
+.nav-item:hover {
+    color: #f9f9f9;
+}
+
+.nav-link {
+    font-family: "comfortaa", sans-serif;
+    font-size: 0.9em;
+    text-decoration: underline;
+    color: #f9f9f9;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    transition: color 0.5s ease;
+    text-decoration-line: none;
+}
+
+.nav-link:hover {
+    color: #f9f9f9;
+}
+
+/* Navbar Toggler (Hamburger Menu) */
+.navbar-toggler {
+    background-color: transparent;
+    border: none;
+    color: #f9f9f9;
+    cursor: pointer;
+    display: block; /* Initially hide the toggler on larger screens */
+    padding: 5px;
+}
+
+.navbar-toggler-icon {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #f9f9f9;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+    content: '';
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #f9f9f9;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler-icon::before {
+    top: -8px;
+}
+
+.navbar-toggler-icon::after {
+    top: 5px;
+}
+
+/* Active State for Toggler (Optional - for animation) */
+.navbar-toggler.active .navbar-toggler-icon {
+    background-color: transparent;
+}
+
+.navbar-toggler.active .navbar-toggler-icon::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.navbar-toggler.active .navbar-toggler-icon::after {
+    transform: rotate(-45deg);
+    top: 0;
+}
+
+
+#button,
+.button {
+  background-color: transparent;
+  color: #f9f9f9;
+  border: none;
+  border-radius: 4px;
+    margin: 9px 0 9px 0;
+  font-size: 1em;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Comfortaa", sans-serif;
+  font-size: 0.8em;
+  font-weight: 700;
+  height: 1.75em;
+  letter-spacing: 0.075em;
+  line-height: 2em;
+  padding: 0 1em 0 1em;
+    box-shadow: inset 0 0 0 2px #666;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap; }
+#button.fit,
+ .button.fit {
+   width: 83%;
+    margin: 1em auto; }
+
+
+/* Row */
+#row {
+  display: flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+    align-self: center;
+    align-content: center;
+  align-items: stretch; }
+    #row > * {
+        box-sizing: border-box; }
+    #row.aln-center {
+        justify-content: center; }
+    </style>
+</head>
+    <body style="margin:0; max-width:350px;min-width:360px;min-height:480px;max-height:480px;">
+
+    <h1>TIC TAC TOE</h1>
+    <div class="turns x">Player X's turn</div>
+    <div class="board x">
+      <div class="cell">X</div>
+      <div class="cell">X</div>
+      <div class="cell">X</div>
+      <div class="cell">X</div>
+      <div class="cell">X</div>
+      <div class="cell">X</div>
+      <div class="cell">X</div>
+      <div class="cell">X</div>
+      <div class="cell">X</div>
+    </div>
+
+
+    <div class="finish">
+      <div class="message">
+        <span class="text"></span>
+        <button id="restart">Play Again?</button>
+      </div>
+    </div>
+
+    <script>
+        var currTurn = "x";
+        var board = document.querySelector(".board");
+        var text = document.querySelector(".text");
+        var turns = document.querySelector(".turns");
+        var cells = document.querySelectorAll(".cell");
+        var restart = document.getElementById("restart");
+
+        const winCombs = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6],
+        ];
+
+        cells.forEach((element) => {
+        element.addEventListener("click", doThis, { once: true });
+        });
+
+        restart.addEventListener("click", (e) => {
+        location.reload();
+        return false;
+        });
+
+        function doThis(e) {
+        markTheCell(e.target);
+        if (isCurrWinner()) {
+            gameOver(false);
+        } else if (isDraw()) {
+            gameOver(true);
+        } else {
+            changeTurn();
+            changeBoard();
+        }
+        }
+
+        function markTheCell(element) {
+        if (currTurn == "x") {
+            element.innerHTML = "X";
+            element.classList.add("x");
+        } else {
+            element.innerHTML = "O";
+            element.classList.add("o");
+        }
+        }
+
+        function isCurrWinner() {
+        return winCombs.some((currComb) => {
+            return currComb.every((cellIndex) => {
+            return cells[cellIndex].classList.contains(currTurn);
+            });
+        });
+        }
+
+        function isDraw() {
+        return [...cells].every((cell) => {
+            return cell.classList.contains("x") || cell.classList.contains("o");
+        });
+        }
+
+        function gameOver(draw) {
+        if (draw) {
+            text.innerText = "Draw!";
+        } else {
+            text.innerText = "Player " + currTurn.toUpperCase() + " Wins!";
+        }
+        document.querySelector(".finish").style.display = "flex";
+        }
+
+        function changeTurn() {
+        turns.classList.remove(currTurn);
+        currTurn == "x" ? (currTurn = "o") : (currTurn = "x");
+        turns.classList.add(currTurn);
+        turns.innerText = "Player " + currTurn.toUpperCase() + "'s turn";
+        }
+
+        function changeBoard() {
+        cells.forEach((element) => {
+            if (element.classList.length == 1)
+            element.innerHTML = currTurn.toUpperCase();
+        });
+        currTurn == "x" ? board.classList.remove("o") : board.classList.remove("x");
+        board.classList.add(currTurn);
+        }
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>#EmojiBibleProject</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=0.97, maximum-scale=0.97, user-scalable=no" />
+		<meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="" />
+    <link rel="icon" href="favicon.ico" content="" />
+    <script>
+      // If `prefers-color-scheme` is not supported, fall back to light mode.
+      // In this case, css_light.css will be downloaded with `highest` priority.
+      if (window.matchMedia('(prefers-color-scheme)').media === 'not all') {
+        document.documentElement.style.display = 'none';
+        document.head.insertAdjacentHTML(
+          'beforeend',
+          '<link rel="stylesheet" href="css_light.css" onload="document.documentElement.style.display = ``">',
+        );
+      }
+    </script>
+    <link
+      rel="stylesheet"
+      href="css_dark.css"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="stylesheet"
+      href="css_light.css"
+      media="(prefers-color-scheme: light)"
+    />
+
+    <link rel="stylesheet" href="css_style.css" />
+    <link rel="stylesheet" href="css_slider.css" />
+    <script type="module" src="js_dark-mode-toggle-playground.mjs"></script>
+    <script type="module" src="js_dark-mode-toggle.mjs"></script>
+
+	</head>
+	<body class="is-preload">
+		<div style="display:flex;justify-content:center;">
+		<!-- Wrapper -->
+		<iframe src="tictactoe2.html" style="margin:0 auto;width:360px;height:540px" title="Tic Tac Toe"></iframe>
+</div>
+              <div class=".row.aln-center">
+            <a href="index.html" class="button fit tsmall">Main Page</a>
+            <a href="sg_goj000.html" class="button fit tsmall">Study Guide</a>
+            <a href="goj000.html" class="button fit zsmall">Gospel of John</a>
+        </div>
+		<!-- Scripts -->
+			<script src="js_jquery.min.js"></script>
+			<script src="js_browser.min.js"></script>
+			<script src="js_breakpoints.min.js"></script>
+			<script src="js_util.js"></script>
+			<script src="js_main.js"></script>
+			<script src="js_navbar.js"></script>
+
+	</body>
+</html>

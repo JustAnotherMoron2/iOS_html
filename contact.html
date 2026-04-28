@@ -1,0 +1,73 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>#EmojiBibleProject</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=0.97, maximum-scale=0.97, user-scalable=no" />
+		<meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="" />
+    <link rel="icon" href="favicon.ico" content="" />
+    <script>
+      // If `prefers-color-scheme` is not supported, fall back to light mode.
+      // In this case, css_light.css will be downloaded with `highest` priority.
+      if (window.matchMedia('(prefers-color-scheme)').media === 'not all') {
+        document.documentElement.style.display = 'none';
+        document.head.insertAdjacentHTML(
+          'beforeend',
+          '<link rel="stylesheet" href="css_light.css" onload="document.documentElement.style.display = ``">',
+        );
+      }
+    </script>
+    <link
+      rel="stylesheet"
+      href="css_dark.css"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="stylesheet"
+      href="css_light.css"
+      media="(prefers-color-scheme: light)"
+    />
+    <link rel="stylesheet" href="css_style.css" />
+    <link rel="stylesheet" href="css_slider.css" />
+    <script type="module" src="js_dark-mode-toggle-playground.mjs"></script>
+    <script type="module" src="js_dark-mode-toggle.mjs"></script>
+
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<h2>Contact</h2>
+								</header>
+
+							<!-- Content -->
+								<section>
+<h5>#EmojiBibleProject<br>by John Stahl</h5>
+Email: <a href="mailto:EmojiGospel@gmail.com?subject=Message&nbsp;From&nbsp;App" style="text-decoration-line: underline;">EmojiGospel@gmail.com</a><br><br>
+Website: <a href="http://www.EmojiBibleProject.com" class="open-in-browser" style="text-decoration-line: underline;">www.EmojiBibleProject.com</a><br><br>
+Like us on Facebook: #EmojiBibleProject<br><br>
+<a href="tictactoe.html" class="buttonb" >Tic Tac Toe?</a>
+<br><br>
+								</section>
+						</div>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="js_jquery.min.js"></script>
+			<script src="js_browser.min.js"></script>
+			<script src="js_breakpoints.min.js"></script>
+			<script src="js_util.js"></script>
+			<script src="js_main.js"></script>
+			<script src="js_navbar.js"></script>
+
+	</body>
+</html>

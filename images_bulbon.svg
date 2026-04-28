@@ -1,0 +1,9 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+	<title>bulbon</title>
+	<style>
+		.s0 { fill: #ffffff;stroke: #000000;stroke-linecap: round;stroke-linejoin: round;stroke-width: 50 }
+	</style>
+	<path class="s0" d="m300 600h200"/>
+	<path class="s0" d="m333.3 700h133.4"/>
+	<path class="s0" d="m300 500c0-66.7-16.6-83.3-50-116.7-33.3-33.3-49.2-67.1-50-116.6-1.6-101.7 66.7-166.7 200-166.7 133.4 0 201.6 65 200 166.7-0.8 49.5-16.6 83.3-50 116.6-33.3 33.4-50 50-50 116.7"/>
+</svg>

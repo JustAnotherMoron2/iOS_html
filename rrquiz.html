@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roman Road Quiz</title>
+    <style>
+@import url(css_comfortaa.css);
+@import url(css_openSans.css);
+        body {
+            font-family: "Comfortaa", sans-serif;
+            color: inherit;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #23222a;
+        }
+h1, h2, h3, h4, h5, h6 {
+  color: #f9f9f9;
+  font-family: "Comfortaa", sans-serif;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 0.5em 0; }
+  h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 0; }
+
+h1 {
+  font-size: 1.5em;
+  margin: 0 0 0.5em 0;
+  line-height: 0;
+  color: #f9f9f9; }
+        h2 {
+  font-size: 1.25em;
+  margin: 0 0 0.5em 0;
+  line-height: 1.25em; }
+
+h3 {
+  font-size: 1.25em;
+  text-decoration-line: underline; }
+
+h4 {
+  font-size: 1em; }
+
+h5 {
+  font-size: 0.9em; }
+
+h6 {
+  font-size: 1.5em;
+  margin: 0 0 0.5em 0;
+  line-height: 0;
+  color: #f9f9f9;
+        }
+
+/* style.css */
+
+.quiz-container {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 80%;
+  max-width: 600px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+#question-container {
+  margin-bottom: 20px;
+}
+
+#question {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+#answer-buttons {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#answer-buttons li {
+  margin-bottom: 10px;
+}
+
+.answer-btn {
+  background-color: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 10px 15px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.answer-btn:hover {
+  background-color: #ddd;
+}
+
+.answer-btn.correct {
+  background-color: #aaffaa; /* Light green */
+}
+
+.answer-btn.incorrect {
+  background-color: #ffaaaa; /* Light red */
+}
+
+#next-btn {
+  background-color: #0063B1;
+  color: white;
+  border: none;
+  border-radius: 4px;
+    margin: auto;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#next-btn:hover {
+  background-color: #0063B1;
+}
+
+#reset-btn {
+  background-color: #0063B1;
+  color: white;
+  border: none;
+  border-radius: 4px;
+    margin: auto;
+    padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#reset-btn:hover {
+  background-color: #0063B1;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #333;
+}
+
+.navbar {
+    background-color: #0063B1;
+    color: #f9f9f9;
+    padding: 7px 0;
+    margin: 0 0 20px 0;
+    width: 100%;
+    position: fixed; /* or fixed, depending on your preference */
+    position: -webkit-fixed;
+    top: 0;
+    z-index: 999; /* Ensure it stays on top */
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    padding: 0 10px 0 10px;
+    max-width: 1900px; /* Optional: Limit width on larger screens */
+    margin: 0 auto;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    text-align: center;
+    text-decoration: none;
+    color: #103559;
+    font-weight: bold;
+    text-decoration-line: none;
+    margin: 0 auto; /* Add this line */
+}
+
+/* Navbar Menu */
+.navbar-menu {
+    display: none; /* Hide the menu by default on mobile */
+        position: absolute;
+        top: 100%; /* Position below the navbar */
+        left: 0;
+        width: 100%;
+        cursor: pointer;
+        background-color: #0063B1;
+        text-align: left;
+        text-decoration-line: none;
+        padding: 10px 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+
+    .navbar-nav {
+        flex-direction: column;
+    }
+
+    .nav-item {
+        margin: 10px 0;
+    }
+
+    .navbar-toggler {
+        display: block; /* Show the toggler on mobile */
+        box-shadow: none;
+        cursor: pointer;
+    }
+      navbar-toggler:hover,
+    .navbar-toggler:hover {
+      background-color: transparent;
+      box-shadow: none;
+      color: #f9f9f9 !important; }
+
+    /* Show the menu when the toggler is active */
+    .navbar-menu.active {
+        display: block;
+    }
+
+.navbar-nav {
+    list-style: none;
+    padding: 0 0 0 0;
+    margin: 0;
+    display: flex;
+    text-decoration-line: none;
+}
+
+.nav-item {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0 0 0 20px;
+    text-decoration-line: none;
+}
+
+.nav-link {
+    font-family: "comfortaa", sans-serif;
+    font-size: 0.9em;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    transition: color 0.5s ease;
+    text-decoration-line: none;
+}
+
+.nav-link:hover {
+    color: #000;
+}
+
+/* Navbar Toggler (Hamburger Menu) */
+.navbar-toggler {
+    background-color: transparent;
+    border: none;
+    color: #f9f9f9;
+    cursor: pointer;
+    display: block; /* Initially hide the toggler on larger screens */
+    padding: 5px;
+}
+
+.navbar-toggler-icon {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #f9f9f9;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+    content: '';
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #f9f9f9;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler-icon::before {
+    top: -8px;
+}
+
+.navbar-toggler-icon::after {
+    top: 5px;
+}
+
+/* Active State for Toggler (Optional - for animation) */
+.navbar-toggler.active .navbar-toggler-icon {
+    background-color: transparent;
+}
+
+.navbar-toggler.active .navbar-toggler-icon::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.navbar-toggler.active .navbar-toggler-icon::after {
+    transform: rotate(-45deg);
+    top: 0;
+}
+
+
+/* Media Query for Mobile Devices */
+@media (max-width: 768px) {
+    .navbar-menu {
+        display: none; /* Hide the menu by default on mobile */
+        position: absolute;
+        top: 100%; /* Position below the navbar */
+        left: 0;
+        width: 100%;
+        background-color: #0063B1;
+        text-align: left;
+        padding: 10px 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+    }
+
+    .nav-item {
+        margin-top: 0;
+        margin-bottom: 0;
+        padding: 0 0 0 20px;
+        text-align: middle;
+    }
+
+    .navbar-toggler {
+        display: block; /* Show the toggler on mobile */
+    }
+
+    /* Show the menu when the toggler is active */
+    .navbar-menu.active {
+        display: block;
+    }
+#button,
+.button {
+  background-color: transparent;
+  color: #f9f9f9;
+  border: none;
+  border-radius: 4px;
+    margin: 9px 0 9px 0;
+  font-size: 1em;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Comfortaa", sans-serif;
+  font-size: 0.8em;
+  font-weight: 700;
+  height: 1.75em;
+  letter-spacing: 0.075em;
+  line-height: 2em;
+  padding: 0 1em 0 1em;
+    box-shadow: inset 0 0 0 2px #666;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap; }
+#button.fit,
+ .button.fit {
+   width: 83%;
+    margin: 1em auto; }
+
+
+/* Row */
+#row {
+  display: flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+    align-self: center;
+    align-content: center;
+  align-items: stretch; }
+    #row > * {
+        box-sizing: border-box; }
+    #row.aln-center {
+        justify-content: center; }
+    </style>
+</head>
+
+<body>
+    <div style="width:100%">
+    <div class="quiz-container" style="align-items: center; margin: auto">
+    <h1>Quiz Time!</h1>
+
+    <div id="question-container">
+        <p id="question"></p>
+        <ul id="answer-buttons">
+            <li><button class="answer-btn" data-correct="false"></button></li>
+            <li><button class="answer-btn" data-correct="false"></button></li>
+            <li><button class="answer-btn" data-correct="false"></button></li>
+            <li><button class="answer-btn" data-correct="false"></button></li>
+        </ul>
+    </div>
+
+    <button id="next-btn">Next Question</button>
+    <button id="reset-btn" style="display: none;">Reset Quiz</button>
+    <div id="result"></div>
+</div>
+        <div class="row.aln-center">
+            <a href="index.html" class="button fit tsmall">Main Page</a>
+            <a href="rr000.html" class="button fit tsmall">The Roman Road</a>
+            <a href="goj000.html" class="button fit zsmall">Gospel of John</a>
+        </div>
+    </div>
+    <script>
+const questions = [
+    {
+        question: "According to Romans 3:23, For everyone has sinned; we all fall short of God’s glorious standard.",
+        answers: [
+            { text: "True", correct: true },
+            { text: "False", correct: false }
+        ]
+    },
+    {
+        question: "According to Romans 5:8, But God showed his great love for us by sending Christ to die for us while we were...",
+        answers: [
+            { text: "very sorry", correct: false },
+            { text: "praying", correct: false },
+            { text: "believing", correct: false },
+            { text: "still sinners.", correct: true }
+        ]
+    },
+    {
+        question: "According to Romans 6:23, the wages of sin is?",
+        answers: [
+            { text: "sadness", correct: false },
+            { text: "$6.35 an hour", correct: false },
+            { text: "death", correct: true },
+            { text: "a lot", correct: false }
+        ]
+    },
+    {
+        question: "For the wages of sin is death, but the free gift of God is eternal life through Christ Jesus our Lord.",
+        answers: [
+            { text: "Romans 3:2", correct: false },
+            { text: "Romans 6:23", correct: true },
+            { text: "Romans 7:1", correct: false },
+            { text: "Romans 10:15", correct: false }
+        ]
+    },
+    {
+        question: "So now there is no condemnation for those who belong to Christ Jesus.",
+        answers: [
+            { text: "Romans 8:1", correct: true },
+            { text: "Romans 10:1", correct: false },
+            { text: "Romans 2:1", correct: false },
+            { text: "Romans 16:1", correct: false }
+        ]
+    },
+    {
+        question: "Romans 10:8 says the message is very close at hand; it is on your lips and in",
+        answers: [
+            { text: "your mind.", correct: false },
+            { text: "the Bible.", correct: false },
+            { text: "your heart.", correct: true }
+        ]
+    },
+    {
+        question: "Romans 10:11 says that the Scriptures tell us, 'Anyone who trusts in him will never be ...'",
+        answers: [
+            { text: "silenced.", correct: false },
+            { text: "sad.", correct: false },
+            { text: "disgraced.", correct: true },
+            { text: "mocked.", correct: false }
+        ]
+    },
+    {
+        question: "Everyone who calls on the name of the Lord will be saved.",
+        answers: [
+            { text: "True", correct: true },
+            { text: "False", correct: false }
+        ]
+    },
+];
+
+const questionElement = document.getElementById("question");
+const answerButtonsElement = document.getElementById("answer-buttons");
+const nextButton = document.getElementById("next-btn");
+const resetButton = document.getElementById("reset-btn");
+const resultElement = document.getElementById("result");
+
+let currentQuestionIndex = 0;
+let score = 0;
+let askedQuestions = []; // Keep track of questions already asked
+
+function startQuiz() {
+    currentQuestionIndex = 0;
+    score = 0;
+    askedQuestions = [];
+    nextButton.textContent = "Next Question";
+    resultElement.textContent = "";
+    resetButton.style.display = "none";
+    showQuestion();
+}
+
+function getRandomQuestionIndex() {
+    let randomIndex;
+    do {
+        randomIndex = Math.floor(Math.random() * questions.length);
+    } while (askedQuestions.includes(randomIndex)); // Ensure question hasn't been asked
+
+    return randomIndex;
+}
+
+function showQuestion() {
+    resetState();
+
+    if (askedQuestions.length >= 8 || askedQuestions.length >= questions.length) {
+        // Quiz is over
+        endQuiz();
+        return;
+    }
+
+    currentQuestionIndex = getRandomQuestionIndex();
+    askedQuestions.push(currentQuestionIndex);
+
+    let currentQuestion = questions[currentQuestionIndex];
+    questionElement.textContent = currentQuestion.question;
+
+    currentQuestion.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.textContent = answer.text;
+        button.classList.add("answer-btn");
+        button.dataset.correct = answer.correct; // Store correct answer status
+        button.addEventListener("click", selectAnswer);
+        answerButtonsElement.appendChild(button);
+    });
+}
+
+function resetState() {
+    while (answerButtonsElement.firstChild) {
+        answerButtonsElement.removeChild(answerButtonsElement.firstChild);
+    }
+}
+
+function selectAnswer(e) {
+    const selectedButton = e.target;
+    const isCorrect = selectedButton.dataset.correct === "true";
+
+    if (isCorrect) {
+        score++;
+        selectedButton.classList.add("correct");
+    } else {
+        selectedButton.classList.add("incorrect");
+    }
+
+    // Disable all buttons after an answer is selected
+    Array.from(answerButtonsElement.children).forEach(button => {
+        button.disabled = true;
+        if (button.dataset.correct === "true") {
+            button.classList.add("correct"); // Show the correct answer
+        }
+    });
+
+    nextButton.style.display = "block";
+}
+
+function endQuiz() {
+    resetState();
+    questionElement.textContent = "You've completed the quiz!";
+    resultElement.textContent = `Your score: ${score} out of ${askedQuestions.length}`;
+    nextButton.textContent = "Restart Quiz";
+    resetButton.style.display = "block"; // Show reset button
+    nextButton.style.display = "block";
+}
+
+nextButton.addEventListener("click", () => {
+    if (nextButton.textContent === "Restart Quiz") {
+        startQuiz();
+    } else {
+        showQuestion();
+    }
+    nextButton.style.display = "none";
+});
+
+resetButton.addEventListener("click", () => {
+    startQuiz();
+});
+
+startQuiz();
+</script>
+    <script src="js_navbar.js"></script>
+</body>
+</html>.
